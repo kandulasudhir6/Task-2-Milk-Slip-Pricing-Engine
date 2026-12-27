@@ -1,0 +1,47 @@
+Task 2: Milk Slip Pricing Engine
+
+ACCEPTED DELIVERIES
+Case   Rounded L    Rate         Our Amount   Check   
+G01    5.0          35.60        178.00       OK      
+G02    6.5          31.39        204.04       OK      
+G03    6.0          46.95        281.70       OK      
+G04    4.2          51.35        215.67       OK      
+G05    7.0          35.95        251.65       OK      
+G07    3.0          31.20        93.60        OK      
+G15    0.5          36.10        18.05        OK      
+G17    8.4          48.51        407.48       OK      
+G18    4.0          48.51        194.04       OK      
+G19    4.0          36.33        145.32       OK      
+G20    7.0          33.72        236.04       OK      
+G24    5.0          36.40        182.00       OK      
+G25    5.0          50.54        252.70       OK      
+G26    5.0          49.34        246.70       OK      
+G27    5.0          35.60        178.00       OK      
+G28    9.0          36.44        327.96       OK      
+G31    3.3          56.71        187.14       OK      
+G32    10.0         36.10        361.00       OK      
+G35    12.0         34.63        415.56       OK      
+G36    2.0          36.10        72.20        OK      
+
+ROWS NOT MARKED ACCEPTED
+Case   Status                 Why
+G06    REJECTED_LOW_FAT       2.99 truncates to 2.9 - below the cow chart
+G08    CAPPED                 FAT above chart: use the 5.0 row - status CAPPED
+G09    CAPPED                 SNF above chart: use the 9.5 column - status CAPPED
+G10    REJECTED_LOW_FAT       buffalo FAT below 5.0
+G11    REJECTED_LOW_SNF       cow SNF below 7.5
+G12    REJECTED_COB           clot-on-boiling failed: not paid
+G13    REJECTED_COB           COB fail wins over low FAT (rule order)
+G14    REJECTED_QUANTITY      less than 0.5 litre
+G16    REJECTED_QUANTITY      0.44 rounds to 0.4: rejected
+G21    REJECTED_BAD_DATA      unknown milk type
+G22    REJECTED_BAD_DATA      blank FAT
+G23    REJECTED_BAD_DATA      litres is not a plain number
+G29    REJECTED_COB           COB value is case-insensitive
+G30    REJECTED_BAD_DATA      blank COB is bad data
+G33    REJECTED_LOW_FAT       MIXED uses cow limits: 2.9 is too low
+G34    CAPPED                 FAT above chart in lean season: capped and then bonus
+
+Accepted rows checked: 20
+Rows not marked ACCEPTED: 16
+Total of accepted amounts: Rs. 4448.85
